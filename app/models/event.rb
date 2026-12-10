@@ -23,7 +23,7 @@ class Event < ApplicationRecord
   scope :within_radius, ->(lat, lng, radius_km) {
     where(
       "ST_DWithin(
-        coordinates,
+        geography(coordinates),
         ST_SetSRID(ST_MakePoint(?, ?), 4326)::geography,
         ?
       )",
@@ -36,7 +36,7 @@ class Event < ApplicationRecord
       "events.*",
       sanitize_sql_array([
         "ST_Distance(
-          coordinates,
+          geography(coordinates),
           ST_SetSRID(ST_MakePoint(?, ?), 4326)::geography
         ) / 1000 as distance_km",
         lng, lat

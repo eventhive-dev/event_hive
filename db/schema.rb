@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_10_22_132919) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_10_051042) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pgcrypto"
   enable_extension "plpgsql"
@@ -83,6 +83,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_22_132919) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "interaction_count", default: 0
+    t.index "geography(coordinates)", name: "index_events_on_coordinates_geography", using: :gist
     t.index ["ai_generated_tags"], name: "index_events_on_ai_generated_tags", using: :gin
     t.index ["category"], name: "index_events_on_category"
     t.index ["coordinates"], name: "index_events_on_coordinates", using: :gist
