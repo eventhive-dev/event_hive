@@ -207,10 +207,10 @@ GEM
     parser (3.3.9.0)
       ast (~> 2.4.1)
       racc
-    pg (1.6.2-aarch64-linux)
+    pg (1.6.2-aarch64-linux-gnu)
     pg (1.6.2-arm64-darwin)
     pg (1.6.2-x86_64-darwin)
-    pg (1.6.2-x86_64-linux)
+    pg (1.6.2-x86_64-linux-gnu)
     pp (0.6.3)
       prettyprint
     prettyprint (0.2.0)
@@ -357,10 +357,10 @@ GEM
     tailwindcss-rails (4.3.0)
       railties (>= 7.0.0)
       tailwindcss-ruby (~> 4.0)
-    tailwindcss-ruby (4.1.13-aarch64-linux)
+    tailwindcss-ruby (4.1.13-aarch64-linux-gnu)
     tailwindcss-ruby (4.1.13-arm64-darwin)
     tailwindcss-ruby (4.1.13-x86_64-darwin)
-    tailwindcss-ruby (4.1.13-x86_64-linux)
+    tailwindcss-ruby (4.1.13-x86_64-linux-gnu)
     thor (1.4.0)
     timeout (0.4.3)
     tsort (0.2.0)
@@ -389,10 +389,10 @@ GEM
     zeitwerk (2.6.18)
 
 PLATFORMS
-  aarch64-linux
+  aarch64-linux-gnu
   arm64-darwin
   x86_64-darwin
-  x86_64-linux
+  x86_64-linux-gnu
 
 DEPENDENCIES
   activerecord-postgis-adapter (~> 10.0)
