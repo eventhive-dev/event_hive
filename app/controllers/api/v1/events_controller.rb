@@ -48,14 +48,14 @@ module Api
                        .where("event_interactions.created_at > ? OR event_interactions.created_at IS NULL", cutoff_date)
                        .group("events.id")
                        .select("events.*, COUNT(event_interactions.id) as interaction_count")
-                       .order("interaction_count DESC, events.start_time ASC")
+                       .order(Arel.sql("COUNT(event_interactions.id) DESC, events.start_time ASC"))
                        .limit(limit)
 
         render json: EventSerializer.new(
           @events,
           params: serializer_params,
           meta: {
-            count: @events.count,
+            count: @events.length,
             timeframe: timeframe,
             updated_at: Time.current.iso8601
           }
@@ -83,7 +83,7 @@ module Api
         render json: EventSerializer.new(
           @events,
           params: serializer_params.merge(include_distance: true),
-          meta: { count: @events.count }
+          meta: { count: @events.length }
         ).serializable_hash, status: :ok
       end
 
@@ -121,7 +121,7 @@ module Api
         {
           page: page,
           per_page: limit,
-          count: collection.count
+          count: collection.length
         }
       end
 

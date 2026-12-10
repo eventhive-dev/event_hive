@@ -169,7 +169,7 @@ class EventSearchServiceTest < ActiveSupport::TestCase
   end
 
   test "sorts by date ascending" do
-    service = EventSearchService.new(sort_by: "date_asc")
+    service = EventSearchService.new(sort_by: "date_asc", time_period: "upcoming")
     results = service.search.to_a
 
     assert_equal @nyc_event, results.first
